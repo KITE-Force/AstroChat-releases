@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in AstroChat doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please don't include anything
+        private (Steam IDs of other players, chat messages) unless it's needed.
+  - type: input
+    id: version
+    attributes:
+      label: AstroChat version
+      description: Shown under the title at the top of the AstroChat window, e.g. Version 0.18.7q.
+      placeholder: e.g. 0.18.7q
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Linux (Proton)
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Were you the lobby host?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Host a lobby
+        2. Press Enter and type a message
+        3. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        In the AstroChat window, use **Package Logs** in the Diagnostics section and
+        drag the zip it creates into this box. Logs never contain chat messages.
