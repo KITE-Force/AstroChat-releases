@@ -70,11 +70,13 @@ the living, and lobby hosts can turn public chat off or mute anyone who abuses i
 
 ## Windows warnings and antivirus
 
-**"Windows protected your PC."** AstroChat isn't code-signed, so Windows SmartScreen
+**"Windows protected your PC."**
+AstroChat isn't code-signed, so Windows SmartScreen
 warns about it, especially right after a new version comes out. Click **More info**,
 then **Run anyway**.
 
-**Why some antivirus programs flag it.** To add chat to the game, AstroChat loads a
+**Why some antivirus programs flag it.**
+To add chat to the game, AstroChat loads a
 small module into LOCKDOWN Protocol while it's running. This is called DLL
 injection. Cheats and malware use the same technique, so some antivirus engines flag
 any program that does it, without looking at what the module does. AstroChat's
@@ -82,7 +84,8 @@ module only adds the chat interface. It doesn't change gameplay, and it only tal
 to other AstroChat players in your lobby, through Steam: chat, typing indicators,
 groups and moderation. Nothing is sent anywhere else.
 
-**Checking a download.** Each release links a VirusTotal report for both downloads,
+**Checking a download.**
+Each release links a VirusTotal report for both downloads,
 where about 70 antivirus engines have checked the file; a few detections for the
 reason above are expected. To check your download wasn't altered, compare its
 SHA-256 with the matching `.sha256` file on the release page.
