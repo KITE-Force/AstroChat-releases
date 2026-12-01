@@ -95,9 +95,121 @@ SHA-256 with the matching `.sha256` file on the release page.
 
 ## Using it
 
-In-game, press **Enter** to type and **Tab** to switch who you're talking to. The
-AstroChat window holds your settings and mute lists, and for hosts, the
+In-game, press **Enter** to type and **Tab** to switch who you're talking to:
+**Local** (players near you), **Lobby** (everyone, only while waiting for a round)
+or your **Group**. If you're looking straight at another AstroChat player within
+3 meters, their name also shows up in the Tab list so you can whisper to them.
+
+The AstroChat window holds your settings and mute lists, and for hosts, the
 moderation tools.
+
+Messages are limited to 128 characters, and chat only reaches players who have
+AstroChat installed.
+
+## Commands
+
+Type a command in the chat box and press Enter. Type `/help` in-game for the full
+list, or `/help2` for just the short forms.
+
+Some commands need you to pick a player. Use `/peers` to list the AstroChat
+players in your game, each with a number like `P3`, or `/members` to list the people
+in your group, each with a number like `M2`. Then use that number in the command,
+for example `/mute P3`. In the lobby, the numbers also appear briefly above the
+heads of players close to you, and only you can see them.
+
+Every message in your chat history has a number too. Some commands use it, for
+example `/report 42`.
+
+### General
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/help` | `/h` | Show every command and what it does. |
+| `/help2` | `/h2` | Show the short form of every command. |
+| `/info` | | Show who made AstroChat, and the credits. |
+| `/report <number>` | `/rep` | Report a message to the lobby host. The 20 messages before and after it are included so they can see what happened. |
+| `/clear` | `/cl` | Clear your own chat history. Message numbers start again from 1. |
+| `/historylimit [100-9999]` | `/hl` | Show or change how many messages your chat history keeps. The default is 300; very high values can slow things down. |
+
+### Whispers
+
+A whisper is a private message to one player within 3 meters of you who you can
+see. The easiest way to whisper is to look at the player, open chat, press Tab
+until their name shows, and type. You can also use these commands:
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/whisper P# <message>` | `/w` | Whisper to a player from `/peers`. Also works with `M#` for a group member. |
+| `/reply <message>` | `/r` | Reply to the last person you whispered with. |
+| `/reply <number> <message>` | `/r` | Reply to whoever sent the whisper with that message number. |
+
+For a reply, the player still has to be within 3 meters of you. Only the person
+you whisper to sees the speech bubble, and the host's public chat controls don't
+affect whispers.
+
+### Muting players for yourself
+
+These mutes only affect what you see. The other player isn't told, and the mute is
+saved between games. Muted players are hidden from you in every kind of chat.
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/mute P#` | `/m` | Mute a player. Also works with `M#`. |
+| `/unmute P#` | `/um` | Unmute a player. You can also unmute people in the AstroChat window. |
+| `/mutelist` | `/ml` | List the players you've muted. |
+
+### Groups
+
+A group is a private chat for you and your friends. Whoever creates it is the
+owner and gets a 5-character code that others use to join.
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/create` | `/c` | Create a group. You can create one every 5 seconds at most, counting groups created in the AstroChat window. |
+| `/join <code>` | `/j` | Join a group using its code. |
+| `/leave` | `/l` | Leave your group. |
+| `/group` | `/g` | Show your group's code, your role, and whether it's locked. |
+| `/invite P#` | `/i` | Owner: invite a player to the group. |
+| `/accept` | `/a` | Accept a group invitation. |
+| `/decline` | `/d` | Decline a group invitation. |
+| `/lock` | `/lk` | Owner: stop new players from joining. |
+| `/unlock` | `/ulk` | Owner: let players join again. |
+| `/kick M#` | `/k` | Owner: remove a member from the group. |
+| `/transfer M#` | `/t` | Owner: make another member the owner. |
+| `/close` | `/x` | Owner: close the group for everyone. |
+
+### Status
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/peers` | `/ps` | List the AstroChat players in your game, with their `P#` numbers. |
+| `/members` | `/ms` | List the members of your group, with their `M#` numbers. |
+| `/comms` | `/cs` | Show whether you count as alive or dead (a ghost) for chat. Ghosts can only talk to other ghosts. |
+| `/phase` | `/ph` | Show whether you're in the lobby, in a match, or not in a game. |
+
+### Lobby host commands
+
+These only work for the player hosting the LOCKDOWN Protocol lobby. They control
+Local and Lobby chat only; groups and whispers are never affected. Type `/hosthelp`
+in-game for the full explanation.
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `/hosthelp` | `/hh` | Show the host commands and how they work. |
+| `/publicoff` | `/poff` | Turn off Local and Lobby chat for everyone. |
+| `/publicon` | `/pon` | Turn Local and Lobby chat back on. |
+| `/publicmute P#` | `/pm` | Mute a player in Local and Lobby chat until the lobby ends. |
+| `/publicunmute P#` | `/pum` | Undo that mute. |
+| `/publicmutelist` | `/pml` | List the players muted in this lobby and permanently. |
+| `/permapublicmute P#` | `/ppm` | Mute a player in Local and Lobby chat in every lobby you host from now on. |
+| `/permapublicunmute P#` | `/ppum` | Remove a permanent mute. Players who aren't online can be unmuted in the AstroChat window. |
+| `/permapublicmutelist` | `/ppml` | List the players muted in this lobby and permanently. |
+| `/hostprofanity [on\|off]` | `/hpf` | Show, turn on or turn off the word filter for everyone. Filtered words in Local and Lobby chat are replaced with `*`. |
+| `/hostprofanityreload` | `/hpr` | Reload the filtered word list from `%LocalAppData%\AstroChat\host_profanity.txt`. |
+| `/localdistance [1-30]` | `/ld` | Show or change how far Local chat and speech bubbles reach, in meters. The default is 20. Whispers always stay at 3 meters. |
+
+The word filter and the chat distance go back to their defaults when the lobby
+changes.
 
 ## Reporting a problem
 
